@@ -6,7 +6,6 @@ extern "C" {
   #include "user_interface.h"
 }
 
-int rBeaconSpamStatus = 0;
 int beaconSpamStatus = 0;
 
 int MAX_SSID_LENGTH = 32;
@@ -37,7 +36,8 @@ const char* password = "superSecure";
 
 const int interval = 1000;
 bool dialogue = false;
-bool SSID_length_error = false;
+bool SSIDLengthError = false;
+bool maxSSIDs = false;
 
 IPAddress local_ip(192,168,1,1);
 IPAddress gateway(192,168,1,1);
@@ -162,12 +162,19 @@ void handle_addSSID()
 }
 
 void handle_postForm() {
-  SSID_length_error = false;
+  SSIDLengthError = false;
+  maxSSIDs = false;
   String new_SSID = server.arg("new_SSID");
 
-  String c_str_new_SSID = new_SSID.c_str();
-  if (c_str_new_SSID.length() > 32) {
-    SSID_length_error = true;
+  //String c_str_new_SSID = new_SSID.c_str();
+  if (new_SSID.length() > 32) {
+    SSIDLengthError = true;
+    server.send(200, "text/html", addSSID_HTML());
+    return;
+  }
+
+  if (beaconSSIDsCtr >= 25) {
+    maxSSIDs = true;
     server.send(200, "text/html", addSSID_HTML());
     return;
   }
@@ -176,7 +183,7 @@ void handle_postForm() {
   beaconSSIDsCtr++;
 
   Serial.println("Length: " + String(beaconSSIDsCtr));
-  for (int i = 0; i <= beaconSSIDsCtr; i++) {
+  for (int i = 0; i < beaconSSIDsCtr; i++) {
     Serial.println(String(beaconSpamSSIDs[i]));
   }
 
@@ -207,8 +214,11 @@ String addSSID_HTML() {
   ptr +="<h3>Add SSID</h3>\n";
   ptr += "<p>Max length: 32 characters</p>";
   ptr += "<FORM METHOD=\"POST\"action=\"/postForm\">";
-  if (SSID_length_error) {
+  if (SSIDLengthError) {
     ptr += "<p style=\"color: red;\">New SSID length too large.</p>";
+  }
+  if (maxSSIDs) {
+    ptr += "<p style=\"color: red;\">SSID list full.</p>";
   }
   ptr += "<input type=\"text\" name=\"new_SSID\" value=\"\">";
   ptr += "<input type=\"submit\" value=\"Add\">";
