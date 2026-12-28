@@ -16,6 +16,13 @@ It hosts its own access point and provides a simple web interface for managing c
 
 - ESP8266
 
+## Usage
+
+1. Upload `Aura.ino` to an ESP8266 using the Arduino IDE.
+2. Connect to the device's Wi-Fi network.
+3. Navigate to `192.168.1.1` in your browser.
+4. Use the web interface to manage custom SSIDs.
+
 ![home_with_ssids](images/aura_home_with_ssids.png)
 ![wifi_list](images/wifi_list_1.png)
 
