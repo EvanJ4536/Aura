@@ -28,4 +28,5 @@ It hosts its own access point and provides a simple web interface for managing c
 
 ## Disclaimer
 
-This project was made for fun, learning, and wireless experimentation. Only use it in controlled environments where you have permission to test.
+Aura was developed for educational purposes and wireless experimentation. It is intended for use only in controlled, authorized testing environments.
+Do not use this project to disrupt, interfere with, or impersonate third-party wireless networks. Users are responsible for complying with applicable laws and regulations, including FCC regulations in the United States.
