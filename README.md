@@ -16,8 +16,8 @@ It hosts its own access point and provides a simple web interface for managing c
 
 - ESP8266
 
-![home_with_ssids](images/aura_home_with_ssid.png)
-![wifi_list](images/wifi_list.png)
+![home_with_ssids](images/aura_home_with_ssids.png)
+![wifi_list](images/wifi_list_1.png)
 
 ## Disclaimer
 
