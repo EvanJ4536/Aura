@@ -1,2 +1,19 @@
 # Aura
 Aura is an ESP8266-based wireless experimentation platform featuring 802.11 beacon frame manipulation, and a lightweight web interface for controlled wireless security research.
+It hosts its own access point and provides a simple web interface for managing custom SSIDs and controlling beacon transmission without having to reflash the device.
+
+## Features
+
+- Built-in web interface
+- Custom SSID management
+- Randomized MAC addresses
+- Beacon transmission controls
+- Serial debugging and resource monitoring
+
+## Hardware
+
+- ESP8266
+
+## Disclaimer
+
+This project was made for fun, learning, and wireless experimentation. Only use it in controlled environments where you have permission to test.
